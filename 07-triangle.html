@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Triangle</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f6fb; padding: 40px 16px; }
+    main { max-width: 520px; margin: auto; background: white; padding: 28px; border-radius: 14px; }
+    input { padding: 9px; width: 100px; border: 1px solid #bbc6d5; border-radius: 7px; }
+    button { padding: 10px 17px; border: 0; border-radius: 7px; background: #2459a6; color: white; cursor: pointer; }
+    #triangle { font-family: monospace; font-size: 22px; line-height: 1.4; white-space: pre; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Star Triangle</h1>
+    <label for="rows">Rows:</label>
+    <input id="rows" type="number" min="1" max="50" value="4">
+    <button id="drawButton" type="button">Draw</button>
+    <pre id="triangle"></pre>
+  </main>
+  <script>
+    document.getElementById("drawButton").addEventListener("click", function () {
+      const rows = Number(document.getElementById("rows").value);
+      const triangle = document.getElementById("triangle");
+
+      if (!Number.isInteger(rows) || rows < 1 || rows > 50) {
+        triangle.textContent = "Enter a whole number from 1 to 50.";
+        return;
+      }
+
+      let shape = "";
+      for (let row = 1; row <= rows; row++) {
+        shape += "*".repeat(row) + "\n";
+      }
+      triangle.textContent = shape;
+    });
+  </script>
+</body>
+</html>

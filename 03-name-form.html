@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Name Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f6fb; padding: 40px 16px; }
+    main { max-width: 520px; margin: auto; background: white; padding: 28px; border-radius: 14px; }
+    label { display: block; margin-top: 14px; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #bbc6d5; border-radius: 7px; }
+    button { margin-top: 18px; padding: 10px 18px; border: 0; border-radius: 7px; background: #2459a6; color: white; cursor: pointer; }
+    #greeting { font-weight: bold; color: #176b45; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Name Form</h1>
+    <form id="nameForm">
+      <label for="firstName">First name:</label>
+      <input id="firstName" type="text" required>
+      <label for="lastName">Last name:</label>
+      <input id="lastName" type="text" required>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="greeting" aria-live="polite"></p>
+  </main>
+  <script>
+    document.getElementById("nameForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const first = document.getElementById("firstName").value.trim();
+      const last = document.getElementById("lastName").value.trim();
+      document.getElementById("greeting").textContent = "Hello, " + first + " " + last;
+    });
+  </script>
+</body>
+</html>

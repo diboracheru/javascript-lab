@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f6fb; padding: 35px 16px; }
+    main { max-width: 600px; margin: auto; background: white; padding: 26px; border-radius: 14px; }
+    label { display: inline-block; margin: 8px 8px 8px 0; }
+    input { padding: 9px; border: 1px solid #bbc6d5; border-radius: 7px; }
+    button { padding: 10px 16px; border: 0; border-radius: 7px; background: #172235; color: white; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+    th, td { border: 1px solid #cbd3df; padding: 9px; text-align: center; }
+    th { background: #eaf0f8; }
+    #result { margin-top: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Grade Calculator</h1>
+    <label for="studentName">Name:</label>
+    <input id="studentName" type="text" placeholder="Student name">
+    <label for="mark">Mark:</label>
+    <input id="mark" type="number" min="0" max="100" placeholder="0–100">
+    <button id="gradeButton" type="button">Get grade</button>
+    <p id="result" aria-live="polite"></p>
+
+    <h2>Grade Scale</h2>
+    <table>
+      <tr><th>Mark</th><th>90–100</th><th>80–89</th><th>70–79</th><th>60–69</th><th>Below 60</th></tr>
+      <tr><th>Grade</th><td>A</td><td>B</td><td>C</td><td>D</td><td>F</td></tr>
+    </table>
+  </main>
+  <script>
+    document.getElementById("gradeButton").addEventListener("click", function () {
+      const name = document.getElementById("studentName").value.trim();
+      const markText = document.getElementById("mark").value;
+      const result = document.getElementById("result");
+
+      if (name === "" || markText === "") {
+        result.textContent = "Please enter the student's name and mark.";
+        return;
+      }
+
+      const mark = Number(markText);
+      if (mark < 0 || mark > 100) {
+        result.textContent = "Mark must be between 0 and 100.";
+        return;
+      }
+
+      let grade;
+      if (mark >= 90) grade = "A";
+      else if (mark >= 80) grade = "B";
+      else if (mark >= 70) grade = "C";
+      else if (mark >= 60) grade = "D";
+      else grade = "F";
+
+      result.textContent = name + ": " + mark + " → " + grade;
+    });
+  </script>
+</body>
+</html>

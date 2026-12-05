@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print the Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f6fb; padding: 40px 16px; }
+    main { max-width: 600px; margin: auto; background: white; padding: 28px; border-radius: 14px; }
+    button { padding: 11px 18px; border: 0; border-radius: 7px; background: #2459a6; color: white; cursor: pointer; }
+    @media print {
+      body { background: white; padding: 0; }
+      main { box-shadow: none; }
+      button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Print the Page</h1>
+    <p>Some text to print. This page demonstrates how JavaScript can open the browser's print dialog.</p>
+    <p>You can add more content here before printing.</p>
+    <button id="printButton" type="button">Print this page</button>
+  </main>
+  <script>
+    document.getElementById("printButton").addEventListener("click", function () {
+      window.print();
+    });
+  </script>
+</body>
+</html>

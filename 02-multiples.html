@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sum of Multiples</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px 16px; background: #f3f6fb; }
+    main { max-width: 520px; margin: auto; padding: 28px; background: white; border-radius: 14px; }
+    #result { color: #176b45; font-size: 28px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sum of Multiples of 3 or 5</h1>
+    <p>Sum of every number below 1000 that is a multiple of 3 or 5:</p>
+    <p id="result"></p>
+  </main>
+  <script>
+    let total = 0;
+    for (let number = 1; number < 1000; number++) {
+      if (number % 3 === 0 || number % 5 === 0) {
+        total += number;
+      }
+    }
+    document.getElementById("result").textContent = total;
+  </script>
+</body>
+</html>
